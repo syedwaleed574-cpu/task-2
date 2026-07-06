@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catchub Logo Recreation</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Pacifico&family=Signika+Negative:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Logo Container */
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            user-select: none;
+        }
+
+        /* Base Text styling with the Red-Orange Gradient */
+        .logo-text {
+            font-family: 'Pacifico', cursive; /* A smooth, connected script font */
+            font-size: 120px;
+            font-weight: 700;
+            font-style: italic;
+            letter-spacing: -2px;
+            
+            /* Gradient Fill */
+            background: linear-gradient(to bottom, #ff5e36 0%, #ff4511 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            /* Subtle dark orange drop shadow for depth */
+            filter: drop-shadow(2px 3px 0px rgba(139, 23, 0, 0.8));
+            position: relative;
+        }
+
+        /* The Glossy Reflection Line Overlay */
+        .logo-container::after {
+            content: '';
+            position: absolute;
+            top: 52%; /* Positions the gloss right across the middle */
+            left: -5%;
+            width: 110%;
+            height: 48%; /* Covers the bottom half */
+            background: rgba(0, 0, 0, 0.35); /* Darkens the bottom half slightly to create the horizon line */
+            
+            /* Curves the reflection slightly like a lens */
+            border-radius: 50% / 15% 15% 0 0; 
+            
+            /* Ensures it only cuts into the text area */
+            pointer-events: none;
+            mix-blend-mode: multiply;
+        }
+        
+        /* A secondary brilliant highlights line right at the clip seam */
+        .logo-container::before {
+            content: 'Catchub';
+            font-family: 'Pacifico', cursive;
+            font-size: 120px;
+            font-weight: 700;
+            font-style: italic;
+            letter-spacing: -2px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            
+            /* Creates the bright reflection arc across the text top-half */
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.4) 53%, transparent 54%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 2;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo-container">
+        <div class="logo-text">Catchub</div>
+    </div>
+
+</body>
+</html>

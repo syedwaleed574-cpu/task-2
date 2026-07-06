@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>App Screens - Discover / Profile / Channels</title>
+<style>
+  :root{
+    --ink:#1c1c1c;
+    --muted:#9a9a9a;
+    --line:#eee;
+    --red:#ff4d5e;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  ul{ list-style:none; }
+  a{ text-decoration:none; color:inherit; }
+  body{
+    background:#000;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    padding:60px 30px;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+  }
+
+  main.stage{
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    gap:-20px;
+  }
+
+  .phone{
+    position:relative;
+    width:250px;
+    height:530px;
+    background:#000;
+    border-radius:34px;
+    padding:8px;
+    box-shadow:0 30px 50px -15px rgba(0,0,0,0.8);
+  }
+  .phone.raised{ width:270px; height:570px; z-index:3; margin:0 -14px; }
+  .phone:not(.raised){ z-index:1; }
+
+  .phone > section.screen{
+    position:relative;
+    width:100%;
+    height:100%;
+    background:#fff;
+    border-radius:26px;
+    overflow:hidden;
+  }
+  .phone.dark > section.screen{ background:#0d0d0d; }
+
+  header.status{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 16px 4px;
+    font-size:10px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .phone.dark header.status{ color:#fff; }
+
+  header.appbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:6px 14px 10px;
+    font-size:13px;
+    color:var(--ink);
+  }
+  header.appbar h2{ font-size:13px; font-weight:600; }
+  header.appbar a.icon{ font-size:14px; color:var(--ink); }
+  header.appbar ul.icon-group{ display:flex; gap:12px; }
+
+  /* ---------- PHONE 1: Discover ---------- */
+  .p1 figure.banner{
+    margin:0 14px 10px;
+    height:100px;
+    border-radius:8px;
+    background:linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.55)),
+               url('https://images.unsplash.com/photo-1548919973-5cef591cdbc9?auto=format&fit=crop&w=400&q=60') center/cover;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:0 12px;
+  }
+  .p1 figure.banner h3{ color:#f4e400; font-size:20px; font-weight:800; line-height:1.1; }
+  .p1 figure.banner span{ color:#ddd; font-size:8px; margin-top:4px; }
+
+  .p1 nav.tabs ul{ display:flex; gap:14px; padding:0 14px 10px; font-size:10px; color:var(--muted); border-bottom:1px solid var(--line); }
+  .p1 nav.tabs li.active{ color:var(--ink); font-weight:700; }
+
+  .p1 section.row{ padding:10px 14px 4px; }
+  .p1 section.row header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+  .p1 section.row h4{ font-size:11px; color:var(--ink); }
+  .p1 section.row span.view{ font-size:9px; color:var(--muted); }
+  .p1 ul.chip-row{ display:flex; gap:10px; }
+  .p1 ul.chip-row li{ display:flex; flex-direction:column; align-items:center; gap:4px; width:52px; }
+  .p1 ul.chip-row b.avatar{ width:44px; height:44px; border-radius:50%; background-size:cover; background-position:center; display:block; }
+  .p1 ul.chip-row h5{ font-size:8px; color:var(--ink); text-align:center; }
+  .p1 ul.chip-row span.cat{ font-size:7px; color:var(--muted); }
+
+  /* ---------- PHONE 2: Profile ---------- */
+  .p2 figure.cover{
+    height:150px;
+    background:linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.55)),
+               url('https://images.unsplash.com/photo-1471623320832-752e8bbf8413?auto=format&fit=crop&w=400&q=60') center/cover;
+    position:relative;
+  }
+  .p2 figure.cover header.status{ position:relative; z-index:2; }
+
+  .p2 figure.avatar-wrap{
+    width:78px; height:78px;
+    border-radius:50%;
+    border:3px solid #fff;
+    margin:-45px auto 0;
+    position:relative; z-index:3;
+    background:url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=60') center/cover;
+  }
+
+  .p2 h3.name{ text-align:center; font-size:14px; color:var(--ink); margin-top:8px; }
+
+  .p2 ul.stats{ display:flex; justify-content:center; gap:60px; padding:12px 0; }
+  .p2 ul.stats li{ text-align:center; }
+  .p2 ul.stats li h4{ font-size:16px; color:var(--ink); }
+  .p2 ul.stats li span{ font-size:9px; color:var(--muted); }
+
+  .p2 ul.gallery{ display:flex; gap:4px; padding:0 12px 10px; }
+  .p2 ul.gallery li{ flex:1; height:64px; border-radius:6px; background-size:cover; background-position:center; }
+
+  .p2 article.post{ padding:10px 14px 0; }
+  .p2 article.post header.pauthor{ display:flex; align-items:center; gap:8px; }
+  .p2 article.post header.pauthor img{ width:30px; height:30px; border-radius:50%; object-fit:cover; }
+  .p2 article.post header.pauthor h5{ font-size:11px; color:var(--ink); }
+  .p2 article.post header.pauthor span{ font-size:8px; color:var(--muted); display:block; }
+  .p2 article.post p.caption{ font-size:9.5px; color:#555; margin:8px 0; line-height:1.4; }
+  .p2 article.post figure.pphoto{
+    height:120px; border-radius:6px;
+    background:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=60') center/cover;
+    margin-bottom:8px;
+  }
+  .p2 article.post footer.app-name{ display:flex; align-items:center; gap:6px; font-size:9px; color:var(--muted); margin-bottom:6px;}
+  .p2 article.post footer.app-name b{ width:14px; height:14px; border:1px solid var(--muted); display:inline-block; }
+
+  .p2 footer.engage{ display:flex; align-items:center; gap:10px; padding:0 14px 8px; font-size:10px; color:var(--muted); }
+  .p2 footer.engage ul.avatars{ display:flex; }
+  .p2 footer.engage ul.avatars li img{ width:16px; height:16px; border-radius:50%; border:1.5px solid #fff; margin-left:-6px; object-fit:cover; }
+  .p2 footer.engage ul.avatars li:first-child img{ margin-left:0; }
+
+  .p2 nav.bottom{ position:absolute; bottom:0; left:0; right:0; display:flex; justify-content:space-around; align-items:center; padding:10px 0; border-top:1px solid var(--line); background:#fff; }
+  .p2 nav.bottom a.icon{ font-size:15px; color:var(--ink); }
+  .p2 nav.bottom a.icon.fab{ background:var(--red); color:#fff; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+
+  /* ---------- PHONE 3: Channels list ---------- */
+  .p3 ul.channels{ padding:0 12px; display:grid; grid-template-columns:1fr 1fr; gap:2px 10px; }
+  .p3 li.channel{ display:flex; align-items:center; gap:8px; padding:10px 0; position:relative; }
+  .p3 li.channel b.logo{
+    width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:9px; font-weight:800; color:#fff; flex-shrink:0;
+    background-size:cover; background-position:center;
+  }
+  .p3 li.channel span.info{ flex:1; min-width:0; }
+  .p3 li.channel h5{ font-size:10.5px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .p3 li.channel span.cat{ font-size:8px; color:var(--muted); display:block; }
+  .p3 li.channel span.followers{ font-size:8px; color:var(--muted); display:block; }
+  .p3 li.channel b.dot{ position:absolute; top:6px; right:4px; width:6px; height:6px; border-radius:50%; background:var(--red); }
+
+  .p3 nav.bottom{ position:absolute; bottom:0; left:0; right:0; display:flex; justify-content:space-around; align-items:center; padding:10px 0; border-top:1px solid var(--line); background:#fff; }
+  .p3 nav.bottom a.icon{ font-size:15px; color:var(--ink); }
+  .p3 nav.bottom a.icon.fab{ background:var(--red); color:#fff; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+</style>
+</head>
+<body>
+
+<main class="stage">
+
+  <!-- PHONE 1: Discover -->
+  <article class="phone p1">
+    <section class="screen">
+      <header class="status"><span>●●●●●  📶</span><span>9:41</span><span>🔋</span></header>
+      <header class="appbar">
+        <a class="icon">‹</a><h2>Discover</h2><a class="icon">🔍</a>
+      </header>
+
+      <figure class="banner">
+        <h3>SHANGHAI NEWS</h3>
+        <span>every day breaking news</span>
+      </figure>
+
+      <nav class="tabs">
+        <ul>
+          <li class="active">Sport</li><li>Art</li><li>News</li><li>Bussines</li><li>Life Style</li>
+        </ul>
+      </nav>
+
+      <section class="row">
+        <header><h4>New Channels</h4><span class="view">View</span></header>
+        <ul class="chip-row">
+          <li><b class="avatar" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=100&q=60')"></b><h5>Noodle Bowl</h5><span class="cat">Restaurant</span></li>
+          <li><b class="avatar" style="background-image:url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=100&q=60')"></b><h5>Medic Coco</h5><span class="cat">Health</span></li>
+          <li><b class="avatar" style="background-image:url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=100&q=60')"></b><h5>Bright skincare</h5><span class="cat">Product</span></li>
+          <li><b class="avatar" style="background-image:url('https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=100&q=60')"></b><h5>Humor TV</h5><span class="cat">Comedy</span></li>
+        </ul>
+      </section>
+
+      <section class="row">
+        <header><h4>Recommended for you</h4><span class="view">View</span></header>
+        <ul class="chip-row">
+          <li><b class="avatar" style="background-image:url('https://images.unsplash.com/photo-1481277542470-605612bd2d61?auto=format&fit=crop&w=100&q=60')"></b><h5>Parnassus</h5><span class="cat">Education</span></li>
+          <li><b class="avatar" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=100&q=60')"></b><h5>Air Asia</h5><span class="cat">Service</span></li>
+          <li><b class="avatar" style="background-image:url('https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=100&q=60')"></b><h5>Chess club</h5><span class="cat">Sport</span></li>
+          <li><b class="avatar" style="background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=100&q=60')"></b><h5>Iron Lodge</h5><span class="cat">Sport</span></li>
+        </ul>
+      </section>
+
+      <section class="row">
+        <header><h4>Nearest Channels</h4><span class="view">View</span></header>
+        <ul class="chip-row">
+          <li><b class="avatar" style="background-image:url('https://images.unsplash.com/photo-1502764613149-7f1d229e230f?auto=format&fit=crop&w=100&q=60')"></b><h5>Funny Cube</h5><span class="cat">Comedy</span></li>
+          <li><b class="avatar" style="background-image:url('https://images.unsplash.com/photo-1583912267550-d44c9c6d3b56?auto=format&fit=crop&w=100&q=60')"></b><h5>Weapons of the World</h5><span class="cat">Technology</span></li>
+          <li><b class="avatar" style="background-image:url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=100&q=60')"></b><h5>Famous Writers</h5><span class="cat">Education</span></li>
+          <li><b class="avatar" style="background-image:url('https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=100&q=60')"></b><h5>Shanghai live</h5><span class="cat">Life style</span></li>
+        </ul>
+      </section>
+    </section>
+  </article>
+
+  <!-- PHONE 2: Profile -->
+  <article class="phone dark raised p2">
+    <section class="screen">
+      <figure class="cover">
+        <header class="status"><span>●●●●●  📶</span><span>9:41</span><span>🔋</span></header>
+      </figure>
+      <figure class="avatar-wrap"></figure>
+      <h3 class="name">Jennyfer Beckinsale</h3>
+      <p style="text-align:center; font-size:9px; color:var(--muted)">29, Shanghai Graphic Designer</p>
+
+      <ul class="stats">
+        <li><h4>475</h4><span>Following</span></li>
+        <li><h4>142</h4><span>Followers</span></li>
+      </ul>
+
+      <ul class="gallery">
+        <li style="background-image:url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=200&q=60')"></li>
+        <li style="background-image:url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=200&q=60')"></li>
+        <li style="background-image:url('https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=200&q=60')"></li>
+      </ul>
+
+      <article class="post">
+        <header class="pauthor">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=60" alt="">
+          <span><h5>Jennyfer Beckinsale</h5><span>13 min ago</span></span>
+        </header>
+        <p class="caption">Curabitur lobortis id lorem id bibendum. Ut id lorem magna. Quisque volutpat augue enim, pulvinar nibh.</p>
+        <figure class="pphoto"></figure>
+        <footer class="app-name"><b></b> Revolution Apps &nbsp;|&nbsp; Peratude.com/revolution</footer>
+      </article>
+
+      <footer class="engage">
+        <span>♥ 311</span>
+        <ul class="avatars">
+          <li><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=40&q=60" alt=""></li>
+          <li><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=40&q=60" alt=""></li>
+          <li><img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=40&q=60" alt=""></li>
+        </ul>
+        <span>+4</span>
+        <span>↗ 29</span>
+        <span>💬 29</span>
+      </footer>
+
+      <nav class="bottom">
+        <a class="icon">🔖</a>
+        <a class="icon">💬</a>
+        <a class="icon fab">+</a>
+        <a class="icon">⚡</a>
+        <a class="icon">👤</a>
+      </nav>
+    </section>
+  </article>
+
+  <!-- PHONE 3: Channels list -->
+  <article class="phone p3">
+    <section class="screen">
+      <header class="status"><span>●●●●●  📶</span><span>9:41</span><span>🔋</span></header>
+      <header class="appbar">
+        <h2>Channels</h2>
+        <ul class="icon-group"><a class="icon">＋</a><a class="icon">🔍</a></ul>
+      </header>
+
+      <ul class="channels">
+        <li class="channel">
+          <b class="logo" style="background:#e0533f"></b>
+          <span class="info"><h5>Century Avenu</h5><span class="cat">Lifestyle</span><span class="followers">689 followers</span></span>
+        </li>
+        <li class="channel">
+          <b class="dot"></b>
+          <b class="logo" style="background:url('https://images.unsplash.com/photo-1548919973-5cef591cdbc9?auto=format&fit=crop&w=100&q=60') center/cover"></b>
+          <span class="info"><h5>Shanghai live</h5><span class="cat">Lifestyle</span><span class="followers">465K followers</span></span>
+        </li>
+        <li class="channel">
+          <b class="logo" style="background:#0b5c36; color:#fff; display:flex; align-items:center; justify-content:center; font-size:8px;">Coffee</b>
+          <span class="info"><h5>Starbucks</h5><span class="cat">Coffee</span><span class="followers">38K followers</span></span>
+        </li>
+        <li class="channel">
+          <b class="dot"></b>
+          <b class="logo" style="background:#161616; color:#fff; display:flex; align-items:center; justify-content:center; font-size:7px;">GAMES</b>
+          <span class="info"><h5>Epic games</h5><span class="cat">Games</span><span class="followers">234K followers</span></span>
+        </li>
+        <li class="channel">
+          <b class="logo" style="background:#c22; color:#fff; display:flex; align-items:center; justify-content:center; font-size:8px;">DJ</b>
+          <span class="info"><h5>Dj Monkx</h5><span class="cat">Music</span><span class="followers">6M followers</span></span>
+        </li>
+        <li class="channel">
+          <b class="dot"></b>
+          <b class="logo" style="background:#111; color:#fff; display:flex; align-items:center; justify-content:center; font-size:8px;">NIKE</b>
+          <span class="info"><h5>Nike</h5><span class="cat">Shop</span><span class="followers">1M followers</span></span>
+        </li>
+        <li class="channel">
+          <b class="logo" style="background:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=100&q=60') center/cover"></b>
+          <span class="info"><h5>Movie Night</h5><span class="cat">Movie</span><span class="followers">3M followers</span></span>
+        </li>
+        <li class="channel">
+          <b class="dot"></b>
+          <b class="logo" style="background:#1b3a63; color:#fff; display:flex; align-items:center; justify-content:center; font-size:8px;">★</b>
+          <span class="info"><h5>Marvel Show</h5><span class="cat">News</span><span class="followers">231K followers</span></span>
+        </li>
+        <li class="channel">
+          <b class="logo" style="background:url('https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=100&q=60') center/cover"></b>
+          <span class="info"><h5>Shanghai apartments</h5><span class="cat">Business</span><span class="followers">38K followers</span></span>
+        </li>
+        <li class="channel">
+          <b class="dot"></b>
+          <b class="logo" style="background:#f4c542; color:#fff; display:flex; align-items:center; justify-content:center; font-size:8px;">🏠</b>
+          <span class="info"><h5>Cute shelter</h5><span class="cat">Animal</span><span class="followers">98K followers</span></span>
+        </li>
+      </ul>
+
+      <nav class="bottom">
+        <a class="icon">🔖</a>
+        <a class="icon">💬</a>
+        <a class="icon fab">◎</a>
+        <a class="icon">⚡</a>
+        <a class="icon">👤</a>
+      </nav>
+    </section>
+  </article>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Apple Store Badge</title>
+<style>
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial, Helvetica, sans-serif;
+  }
+
+  a.badge{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    gap:18px;
+    padding:14px 30px;
+    background:linear-gradient(#3a3a3a, #1c1c1c);
+    border-radius:8px;
+    box-shadow:0 10px 18px -6px rgba(0,0,0,0.5);
+    cursor:pointer;
+    text-decoration:none;
+  }
+
+  a.badge b.apple-icon{
+    display:block;
+    width:38px;
+    height:38px;
+  }
+
+  a.badge b.apple-icon svg{
+    width:100%;
+    height:100%;
+    fill:#fff;
+  }
+
+  a.badge span.text{
+    display:flex;
+    flex-direction:column;
+    line-height:1.15;
+  }
+
+  a.badge span.text span.top{
+    font-size:15px;
+    color:#ddd;
+  }
+
+  a.badge span.text span.bottom{
+    font-size:29px;
+    font-weight:600;
+    color:#fff;
+  }
+</style>
+</head>
+<body>
+
+  <a class="badge" href="#">
+    <b class="apple-icon">
+      <svg viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg">
+        <path d="M118 0c1.2 12-3.6 23.7-10 32-6.7 8.6-17.7 15.2-28.4 14.4-1.5-11.5 4-23.5 10.4-31 7-8.3 19-14.5 28-15.4z"/>
+        <path d="M150.8 62.4c-16.6 9.1-24.5 21.8-24.4 38.8.1 20.4 12.6 32.6 22.3 39.5-3.6 11-9 21.4-16.7 30.7-6.9 8.3-14.1 16.4-24.9 16.6-10.5.2-14-6.3-26-6.3-12 0-15.9 6.1-25.9 6.5-10.4.4-18.3-9-25.3-17.2C13.9 154.2 1.5 118.2 12 90.5c5.2-13.7 15.2-25.1 26.5-31.6 9-5.1 19.2-8 29-8.1 10.7-.1 20.9 6.9 27.4 6.9 6.5 0 18.6-8.5 31.4-7.3 5.3.2 20.3 2.1 30 15.4-.8.5-17.9 10.5-17.5 26.6z"/>
+      </svg>
+    </b>
+    <span class="text">
+      <span class="top">Available on the</span>
+      <span class="bottom">Apple Store</span>
+    </span>
+  </a>
+
+</body>
+</html>

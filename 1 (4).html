@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Category Icons Bar</title>
+<style>
+  *{box-sizing:border-box; margin:0; padding:0;}
+  ul{ list-style:none; }
+  body{
+    background:#0a0a0a;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:60px 20px;
+    font-family:'Helvetica Neue', Arial, sans-serif;
+  }
+
+  nav.categories{
+    width:100%;
+    max-width:1200px;
+    overflow-x:auto;
+  }
+
+  ul.cat-list{
+    display:flex;
+    justify-content:space-between;
+    gap:18px;
+  }
+
+  ul.cat-list li{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+    flex:1;
+    min-width:110px;
+  }
+
+  ul.cat-list a.cat-link{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+    text-decoration:none;
+    cursor:pointer;
+  }
+
+  ul.cat-list a.cat-link b.circle{
+    width:88px;
+    height:88px;
+    border-radius:50%;
+    border:1.5px solid #4a4a4a;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:border-color .2s ease;
+  }
+
+  ul.cat-list a.cat-link:hover b.circle{
+    border-color:#888;
+  }
+
+  ul.cat-list a.cat-link b.circle svg{
+    width:34px;
+    height:34px;
+    stroke:#5a5a5a;
+    fill:none;
+    stroke-width:1.6;
+    transition:stroke .2s ease;
+  }
+
+  ul.cat-list a.cat-link:hover b.circle svg{
+    stroke:#aaa;
+  }
+
+  ul.cat-list a.cat-link span.label{
+    font-size:20px;
+    color:#6b6b6b;
+    font-weight:400;
+    transition:color .2s ease;
+  }
+
+  ul.cat-list a.cat-link:hover span.label{
+    color:#ccc;
+  }
+</style>
+</head>
+<body>
+
+<nav class="categories">
+  <ul class="cat-list">
+
+    <li>
+      <a class="cat-link" href="#">
+        <b class="circle">
+          <svg viewBox="0 0 24 24"><path d="M4 18c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M2 18h20"/><path d="M12 10V6"/><path d="M9.5 6h5"/></svg>
+        </b>
+        <span class="label">Goods</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="cat-link" href="#">
+        <b class="circle">
+          <svg viewBox="0 0 24 24"><path d="M20.5 9.5a2 2 0 0 0 0-4l-11-3-4 4 3 11a2 2 0 0 0 4 0"/><path d="M5.5 4.5l14 14"/></svg>
+        </b>
+        <span class="label">Events</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="cat-link" href="#">
+        <b class="circle">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10" cy="14" r="1.4" fill="#5a5a5a" stroke="none"/>
+            <path d="M7 11a4.2 4.2 0 0 1 6 0"/>
+            <path d="M5 9a7 7 0 0 1 10 0"/>
+            <path d="M17 6l1 1"/><path d="M19 8.5l1 .5"/><path d="M17.5 4l.5 1.2"/>
+          </svg>
+        </b>
+        <span class="label">Party</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="cat-link" href="#">
+        <b class="circle">
+          <svg viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="9" rx="1"/><path d="M3 18h18"/><path d="M9 18l1-3h4l1 3"/></svg>
+        </b>
+        <span class="label">Metro</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="cat-link" href="#">
+        <b class="circle">
+          <svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="10" rx="1.5"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M4 12.5h16"/></svg>
+        </b>
+        <span class="label">Jobs</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="cat-link" href="#">
+        <b class="circle">
+          <svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6"/><path d="M6 10v8h12v-8"/></svg>
+        </b>
+        <span class="label">Housing</span>
+      </a>
+    </li>
+
+    <li>
+      <a class="cat-link" href="#">
+        <b class="circle">
+          <svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-11.5A7 7 0 0 0 5 9.5C5 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+        </b>
+        <span class="label">Places</span>
+      </a>
+    </li>
+
+  </ul>
+</nav>
+
+</body>
+</html>

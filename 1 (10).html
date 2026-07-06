@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peratude Logo</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#000;
+}
+
+.container{
+    text-align:center;
+}
+
+.logo{
+    position:relative;
+    width:90px;
+    height:100px;
+    margin:auto;
+}
+
+.shield{
+    position:absolute;
+    width:90px;
+    height:100px;
+    background:#08A8FF;
+    clip-path:polygon(
+        50% 0%,
+        82% 10%,
+        82% 65%,
+        50% 100%,
+        18% 65%,
+        18% 10%
+    );
+}
+
+.cut{
+    position:absolute;
+    top:18px;
+    left:18px;
+    width:54px;
+    height:24px;
+    background:#000;
+    border-radius:0 0 40px 40px;
+    transform:rotate(8deg);
+}
+
+.line{
+    width:28px;
+    height:3px;
+    background:#222;
+    margin:18px auto 12px;
+}
+
+.text{
+    color:#555;
+    font-size:22px;
+    letter-spacing:6px;
+    font-weight:300;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <div class="logo">
+        <div class="shield"></div>
+        <div class="cut"></div>
+    </div>
+    <div class="line"></div>
+    <div class="text">PERATUDE</div>
+</div>
+
+</body>
+</html>
